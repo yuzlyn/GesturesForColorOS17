@@ -20,6 +20,10 @@ public final class Entry implements IXposedHookLoadPackage {
             Class<?> flags=Class.forName(base+"config.FeatureFlags",true,p.classLoader);
             XposedHelpers.setStaticBooleanField(flags,"ENABLE_TASKBAR_NAVBAR_UNIFICATION",false);
             Log.i("X7URecents","Using ColorOS navigation bar");
+            try { AospHome.install(p.classLoader); }
+            catch (Throwable e) {Log.w("X7URecents","AOSP home transform unavailable",e);}
+            try { EmptyOverview.install(p.classLoader); }
+            catch (Throwable e) {Log.w("X7URecents","Empty overview hook unavailable",e);}
             try { TaskCallback.install(p.classLoader); }
             catch (Throwable e) {Log.w("X7URecents","Task callback unavailable",e);}
         } catch(Throwable t) {

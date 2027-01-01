@@ -1,11 +1,17 @@
 # Gestures for ColorOS 17
 
-保留 **Niagara Launcher** 作為預設桌面，由 **Expressive Launcher L3** 接管底部上滑、最近任務和卡片切換。左右側滑返回仍由 ColorOS 處理。動畫沿用 Expressive 官方版本。
+保留 **Niagara Launcher** 作為預設桌面，由 **Expressive Launcher L3** 接管底部上滑、最近任務和卡片切換。左右側滑返回仍由 ColorOS 處理。桌面上滑採用 Android 17 公開的縮放與透明度曲線。
 
-**[下載 v1.3.0](https://github.com/yuzlyn/GesturesForColorOS17/releases/tag/v1.3.0)** · [安裝](#安裝) · [驗證與保留](#驗證與保留) · [還原](#還原)
+**[下載 v1.4.0](https://github.com/yuzlyn/GesturesForColorOS17/releases/tag/v1.4.0)** · [安裝](#安裝) · [驗證與保留](#驗證與保留) · [還原](#還原)
 
 > [!WARNING]
 > 僅在 OPPO Find X7 Ultra **PHY110**、ColorOS **17.0.2.300 CN01** 實測。模組會以系統特權載入第三方 APK，讓它管理最近任務並接收手勢輸入。若元件不相容，可能暫時失去手勢或遇到桌面崩潰。請先備份資料，確認電腦已獲 ADB 授權且能使用 root，再開始安裝。**不要凍結或移除原廠桌面**，系統解鎖仍會呼叫它的服務。
+
+## v1.4.0 更新內容
+
+- 從 Niagara 桌面上滑時，縮放限制在 90% 至 100%，拖動期間不透明度維持在 75% 至 100%。鬆手後沿用當下的不透明度，減少桌面突然消失再出現的情況。
+- 返回桌面時延後繪製「最近沒有任何項目」。若停留在多工畫面且確實沒有任務，仍會顯示提示。
+- 縮放與透明度參考 [Android 17 Launcher3](https://android.googlesource.com/platform/packages/apps/Launcher3/+/refs/tags/android-17.0.0_r1/quickstep/src/com/android/quickstep/FallbackSwipeHandler.java#97)。鬆手時的透明度銜接是本模組的相容修正。應用返回桌面的彈簧參數未改動，實際效果可能與 Pixel Launcher 不同。
 
 ## 安裝前檢查
 
@@ -27,12 +33,12 @@ adb shell su -c id
 
 ## 安裝
 
-首次安裝需要兩個檔案，版本號不同是正常的。請從 [Releases](https://github.com/yuzlyn/GesturesForColorOS17/releases/tag/v1.3.0) 下載，GitHub 自動產生的 Source code 壓縮檔不能刷入。可用同頁的 `SHA256SUMS.txt` 核對檔案。
+首次安裝需要兩個檔案，版本號不同是正常的。請從 [Releases](https://github.com/yuzlyn/GesturesForColorOS17/releases/tag/v1.4.0) 下載，GitHub 自動產生的 Source code 壓縮檔不能刷入。可用同頁的 `SHA256SUMS.txt` 核對檔案。
 
 | 檔案 | 用途 |
 | --- | --- |
-| [Expressive-ColorOS-1.3.0.apk](https://github.com/yuzlyn/GesturesForColorOS17/releases/download/v1.3.0/Expressive-ColorOS-1.3.0.apk) | LSPosed 相容模組。處理底部觸控、重複導航列，以及 ColorOS 的任務切換通知。 |
-| [X7U-Recents-1.0.0.zip](https://github.com/yuzlyn/GesturesForColorOS17/releases/download/v1.3.0/X7U-Recents-1.0.0.zip) | KernelSU 模組。內含官方簽章的 Expressive APK，開機時掛載並指定最近任務提供者。 |
+| [Expressive-ColorOS-1.4.0.apk](https://github.com/yuzlyn/GesturesForColorOS17/releases/download/v1.4.0/Expressive-ColorOS-1.4.0.apk) | LSPosed 相容模組。處理底部觸控、重複導航列，以及 ColorOS 的任務切換通知。 |
+| [X7U-Recents-1.0.0.zip](https://github.com/yuzlyn/GesturesForColorOS17/releases/download/v1.4.0/X7U-Recents-1.0.0.zip) | KernelSU 模組。內含官方簽章的 Expressive APK，開機時掛載並指定最近任務提供者。 |
 
 1. 將 Niagara 設為預設主畫面，開啟全面屏手勢。保留原廠桌面，停用其他會替換 Quickstep 的模組。若已自行安裝不同版本的 Expressive，請先備份其資料並處理版本衝突。
 2. 安裝相容 APK，在 LSPosed 啟用 **Expressive 手勢相容修復**。作用域只勾 **Expressive Launcher L3**（`dev.launcher.expressive.l3`）。不要勾 Niagara、系統框架或系統介面。
@@ -40,7 +46,7 @@ adb shell su -c id
 4. 在 KernelSU 的「模組」頁選擇「從本機安裝」，刷入上表的 ZIP，成功後重新啟動。解鎖後檢查 LSPosed 的作用域仍然正確。
 5. 先完成下方測試，再決定是否保留。若手勢失效或 Expressive 反覆崩潰，直接按[還原](#還原)處理。
 
-**從相容模組 1.2.0 升級**時，若已使用本專案的 KernelSU 1.0.0 且已確認保留，只需覆蓋安裝相容 APK，檢查作用域並重啟。不需要另裝 QuickSwitch。
+**從相容模組 1.2.0 或 1.3.x 升級**時，若已使用本專案的 KernelSU 1.0.0 且已確認保留，只需覆蓋安裝相容 APK，檢查作用域並重啟。不需要另裝 QuickSwitch。
 
 ## 驗證與保留
 
@@ -88,8 +94,8 @@ python compat/build.py
 python build.py
 ```
 
-第一步下載並核對 Xposed API 82，產生 `compat/Expressive-ColorOS-1.3.0.apk`。第二步核對官方 Expressive APK 的 SHA-256 與簽章，建置資源覆蓋並產生 `X7U-Recents-1.0.0.zip`。兩個腳本使用本機 Android debug 金鑰。自行建置的相容 APK 若簽章不同，不能直接覆蓋發布版。
+第一步下載並核對 Xposed API 82，產生 `compat/Expressive-ColorOS-1.4.0.apk`。第二步核對官方 Expressive APK 的 SHA-256 與簽章，建置資源覆蓋並產生 `X7U-Recents-1.0.0.zip`。兩個腳本使用本機 Android debug 金鑰。自行建置的相容 APK 若簽章不同，不能直接覆蓋發布版。
 
 ## 來源與授權
 
-本專案的相容程式碼採用 [GPL v3](LICENSE)。資源覆蓋方式參考 [QuickSwitch 的 KernelSU 分支](https://github.com/4osme/QuickSwitch)。隨 ZIP 提供的 [Expressive Launcher](https://github.com/denson9874/ExpressiveLauncher/tree/qa-v5.3.2-95) 保留原始簽章，使用其[官方返回動畫](https://github.com/denson9874/ExpressiveLauncher/blob/qa-v5.3.2-95/quickstep/src/com/android/quickstep/FallbackSwipeHandler.java)與[多工卡片動畫](https://github.com/denson9874/ExpressiveLauncher/blob/qa-v5.3.2-95/quickstep/src/com/android/quickstep/views/RecentsView.java)。第三方元件依[各自的授權](notices/Expressive-THIRD_PARTY_NOTICES.md)使用。
+本專案的相容程式碼採用 [GPL v3](LICENSE)。資源覆蓋方式參考 [QuickSwitch 的 KernelSU 分支](https://github.com/4osme/QuickSwitch)。隨 ZIP 提供的 [Expressive Launcher](https://github.com/denson9874/ExpressiveLauncher/tree/qa-v5.3.2-95) 保留原始簽章，相容模組在執行時調整桌面上滑和空白提示的顯示時機，沿用其[返回動畫的彈簧設定](https://github.com/denson9874/ExpressiveLauncher/blob/qa-v5.3.2-95/quickstep/src/com/android/quickstep/FallbackSwipeHandler.java)與[多工卡片動畫](https://github.com/denson9874/ExpressiveLauncher/blob/qa-v5.3.2-95/quickstep/src/com/android/quickstep/views/RecentsView.java)。第三方元件依[各自的授權](notices/Expressive-THIRD_PARTY_NOTICES.md)使用。

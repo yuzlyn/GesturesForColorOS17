@@ -19,7 +19,7 @@ key = Path.home()/".android/debug.keystore"
 if not key.exists():
     key.parent.mkdir(exist_ok=True)
     run("keytool","-genkeypair","-keystore",key,"-alias","androiddebugkey","-storepass","android","-keypass","android","-keyalg","RSA","-validity","10000","-dname","CN=Android Debug")
-apk = Path("Expressive-ColorOS-1.3.0.apk")
+apk = Path("Expressive-ColorOS-1.4.0.apk")
 with tempfile.TemporaryDirectory(dir=build) as tmp:
     w = Path(tmp)
     classes = w/"classes"
